@@ -2,7 +2,7 @@
 
 A readable testing DSL that turns async test boilerplate into fluent, chainable steps.
 
-Part of the [Feather Framework](https://github.com/siraj-samsudeen/feather-framework) ecosystem.
+Part of the [Feather Framework](https://github.com/feather-tools/feather-framework) ecosystem.
 
 ## The Core Idea
 
@@ -887,7 +887,7 @@ The driver checks the field before the step starts, after a `fillIn`, and again 
 - a suggestion to run `debug()` to see the page;
 - for a field that is not secret, its state as the driver reads it: `assertValue` says "found 'Bob'" (read in the same read that found the field not secret; the expected value is not repeated), and `fillIn` says whether the field is disabled, read-only, not visible, or not a text field (`it is an <input type="checkbox">, which cannot be typed into`).
 
-A secret field never gets its value or state in the message. Whether it is secret is checked again on the exact field read for the message: a field that became a password field while the step waited (its type changed, or a password field took its place) is reported as secret. Richer diagnostics for secret fields are tracked in [issue #16](https://github.com/siraj-samsudeen/feather-testing-core/issues/16).
+A secret field never gets its value or state in the message. Whether it is secret is checked again on the exact field read for the message: a field that became a password field while the step waited (its type changed, or a password field took its place) is reported as secret. Richer diagnostics for secret fields are tracked in [issue #16](https://github.com/feather-tools/feather-testing-core/issues/16).
 
 The RTL and request adapters' `debug()` print password inputs' values as `'••••••'`.
 
@@ -895,7 +895,7 @@ The RTL and request adapters' `debug()` print password inputs' values as `'•�
 - feather's own outputs never show a `fillIn` or `assertValue` value: step names, the chain, `onStep` events and `test.step()` titles;
 - a secret field's value never appears in a `fillIn` or `assertValue` error.
 
-**Not yet protected ([issue #16](https://github.com/siraj-samsudeen/feather-testing-core/issues/16)):**
+**Not yet protected ([issue #16](https://github.com/feather-tools/feather-testing-core/issues/16)):**
 - errors from other verbs can include driver text, such as a Testing Library DOM dump that contains input `value` attributes (and an error the app itself throws can contain anything);
 - Playwright's own trace and HTML report record the values given to `fill()` and `expect`.
 
@@ -1131,7 +1131,7 @@ Deliberate exceptions stay possible and stay visible: an `eslint-disable-next-li
 
 ## Known limitations
 
-- Secret values can still appear in other verbs' errors (e.g. Testing Library DOM dumps with input `value` attributes, app-thrown errors) and in Playwright's own trace and HTML report — see [What is protected](#secrets-in-failure-reports) and [issue #16](https://github.com/siraj-samsudeen/feather-testing-core/issues/16). Don't use real credentials in tests.
+- Secret values can still appear in other verbs' errors (e.g. Testing Library DOM dumps with input `value` attributes, app-thrown errors) and in Playwright's own trace and HTML report — see [What is protected](#secrets-in-failure-reports) and [issue #16](https://github.com/feather-tools/feather-testing-core/issues/16). Don't use real credentials in tests.
 
 ## Upgrading to 0.8.0
 

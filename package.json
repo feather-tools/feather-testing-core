@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/siraj-samsudeen/feather-testing-core"
+    "url": "https://github.com/feather-tools/feather-testing-core"
   },
   "keywords": [
     "testing",
